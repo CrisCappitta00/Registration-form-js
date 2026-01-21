@@ -1,0 +1,314 @@
+.menu__hero {
+    align-items: center;
+    gap: 20px;
+    background-color: #f8f9fa;
+    margin-bottom: 30px;
+    padding: 20px;
+}
+
+.menu__hero-logo {
+    position: relative;
+    height: 80px;
+}
+
+.menu__hero-logo img {
+    width: auto;
+    height: 100%;
+    border-radius: 8px;
+
+}
+
+.custom-burger {
+    background-image: url("images/icons8-menu-64.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
+
+/* Burger aperto → X */
+.navbar-toggler[aria-expanded="true"] .custom-burger {
+    background-image: url("images/icons8-x-64.png");
+}
+
+.navbar-toggler {
+    border: 2px solid rgba(166, 84, 255, 0.65);
+    color: rgba(166, 84, 255, 0.65);
+}
+
+/* Navbar più vicino al logo */
+.navbar-collapse {
+    align-items: start; /* menu vicino al logo */
+}
+
+/* Focus (click / tab) */
+.navbar-toggler:focus {
+    box-shadow: 0 0 10px rgba(166, 84, 255, 0.65);
+}
+
+.menu__hero-item ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.menu__hero-item ul li a {
+    text-decoration: none;
+
+}
+
+.btn-outline-primary {
+    border: 2px solid rgba(166, 84, 255, 0.65); /* stesso colore e spessore */
+    color: black; /* testo in tinta con il bordo */
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    border-color: rgba(166, 84, 255, 1); /* colore più acceso al hover/focus */
+    color: black;
+    background-color: rgba(166, 84, 255, 1);
+}
+
+.btn-outline-primary:focus-visible {
+    outline: 1px solid rgba(166, 84, 255, 0.6);
+    outline-offset: 2px;
+}
+
+.btn:first-child:active, :not(.btn-check)+.btn:active {
+    border-color: rgba(166, 84, 255, 1);
+    background-color: rgba(166, 84, 255, 1);
+    color: white;
+}
+
+.modal-content{
+    background-image: url("images/Magia_finita.jpg");
+    background-size: cover;
+    color: black;
+}
+
+.modal-body{
+    background: transparent;
+}
+.form-control:focus{
+    border-color: rgba(166, 84, 255, 1);
+    box-shadow: 0 0 10px rgba(166, 84, 255, 0.65);
+}
+.form-select:focus{
+    border-color: rgba(166, 84, 255, 1);
+    box-shadow: 0 0 10px rgba(166, 84, 255, 0.65);
+}
+
+.image__element {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.image__element img {
+    object-fit: cover;
+    width: 100%;
+    height: 400px;
+}
+
+.hero-text {
+    position: absolute; /* sopra l'immagine */
+    top: 50%; /* centrato verticalmente */
+    left: 50%; /* centrato orizzontalmente */
+    transform: translate(-50%, -50%);
+    padding: 15px 25px;
+    background-color: rgba(255, 165, 0, 0.5); /* arancione semitrasparente */
+    backdrop-filter: blur(5px); /* sfocatura dello sfondo */
+    border-radius: 8px;
+    color: #fff;
+    text-align: center;
+    max-width: 80%;
+}
+
+.anime__wrapper {
+    display: grid;
+}
+
+.anime__wrapper-description {
+    margin: 10px 0 10px 0;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(166, 84, 255, 0.65);
+}
+
+.anime__wrapper-search {
+    margin: 10px 0 10px 0;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(166, 84, 255, 0.65);
+}
+
+.button__input {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+
+}
+
+.button a {
+    text-decoration: none;
+    color: cadetblue;
+}
+
+.h5 {
+    font-weight: bold;
+}
+
+.anime__list-title {
+    text-align: center;
+    margin: 40px 0 20px 0;
+}
+
+.anime__list-title h4 {
+    font-weight: bold;
+}
+
+.anime__wrapper-list {
+    margin-bottom: 30px;
+}
+.anime__wrapper-list .row {
+    /*display: flex;*/
+    /*flex-wrap: wrap;*/
+
+}
+
+
+
+/* Singola card anime */
+.anime__card {
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    background-color: #fff;
+}
+
+@media (min-width: 992px) {
+    .menu__hero-item {
+        display: flex;
+        align-items: flex-start;
+    }
+    .menu__hero-item ul{
+        display: flex;
+        gap: 15px;
+
+    }
+}
+
+
+
+.anime__card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.anime__card h5 {
+    margin: 5px 0;
+
+}
+
+.anime__card p {
+    font-size: 0.9rem;
+    line-height: 1.3rem;
+    color: #555;
+}
+
+.anime__icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    color: #007bff;
+}
+/* Card piattaforme */
+.platform-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    padding: 15px;
+}
+.platform-cosplay img{
+    width: 100%;
+    height: 300px;          /* altezza fissa */
+    object-fit: contain;
+    padding: 15px;
+}
+.cosplay-section{
+    margin-bottom: 50px;
+}
+/* Personalizzazione colori e hover */
+footer a {
+    color: rgb(105, 0, 214);
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: rgba(166, 84, 255, 1);
+}
+
+footer p {
+    font-size: 16px;
+    margin-bottom: 0.5rem;
+}
+
+/* XS: extra SEMPRE NASCOSTI */
+@media (max-width: 575.98px) {
+    .cosplay-extra {
+        display: none;
+    }
+}
+
+/* SM: extra nascosti, visibili solo dopo click */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .cosplay-extra {
+        display: none;
+    }
+
+    .cosplay-section.show-all .cosplay-extra {
+        display: block;
+    }
+}
+
+/* Stile base del pulsante WhatsApp */
+
+.whatsapp-nav-btn {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    color: #25D366;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.whatsapp-nav-btn:hover {
+    color: #006a03;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-nav-btn i {
+        font-size: 1.8rem; /*28.8px*/
+    }
+}

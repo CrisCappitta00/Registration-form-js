@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Esercizio2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Esercizio2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+<header class="menu__hero d-flex flex-column">
+
+    <nav class="navbar navbar-expand-lg w-100">
+        <!-- Logo -->
+        <a class="navbar-brand menu__hero-logo" href="#">
+            <img src="Images/MyLogo.png" alt="logo-sito">
+        </a>
+
+        <!-- Burger -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuNavbar"
+                aria-controls="menuNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon custom-burger"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse menu__hero-item mt-3" id="menuNavbar">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary" href="#">Anime</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary" href="#">About us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary" href="#" data-bs-toggle="modal" data-bs-target="#registrationModal">Register Now</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+</header>
+
+<!-- Modal Login -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" novalidate>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="loginUser" class="form-label">Username o Email</label>
+                            <input type="text" class="form-control" id="loginUser" name="username" autocomplete="username o email">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" name="loginPassword">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-outline-primary">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Registrazione -->
+<div class="modal fade" id="registrationModal" tabindex="-1" aria-labelledby="registrationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="registrationModalLabel">Registrazione</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+            </div>
+            <div class="modal-body">
+                <form id="registrationForm" novalidate>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nome" name="nome">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="cognome" class="form-label">Cognome</label>
+                            <input type="text" class="form-control" id="cognome" name="cognome">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" name="username">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="confirmPassword" class="form-label">Conferma Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-4 mb-3">
+                            <label for="telefono" class="form-label">Numero di telefono</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <label for="sesso" class="form-label">Sesso</label>
+                            <select class="form-select" id="sesso" name="sesso">
+                                <option value="">Seleziona</option>
+                                <option value="M">Maschio</option>
+                                <option value="F">Femmina</option>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <label for="nazione" class="form-label">Nazione</label>
+                            <input type="text" class="form-control" id="nazione" name="nazione">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="dataNascita" class="form-label">Data di nascita</label>
+                            <input type="date" class="form-control" id="dataNascita" name="dataNascita">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="comuneNascita" class="form-label">Comune</label>
+                            <input type="text" class="form-control" id="comuneNascita" name="comuneNascita">
+                            <div class="invalid-feedback"></div>
+                            <!-- Datalist dei Comuni -->
+                            <datalist id="listaComuni">
+                                <option value="Reggio Calabria">
+                                <option value="Siracusa">
+                                <option value="Noto">
+                                <option value="Anoia">
+                                <option value="Antonimina">
+                                <option value="Ardore">
+                                <option value="Monopoli">
+                                <option value="Pisa">
+                                <option value="Realmonte">
+
+                            </datalist>
+                            <small id="comuneInfo" class="form-text text-muted">Inserisci il comune per generare il codice fiscale.</small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-8 mb-3">
+                            <label for="codiceFiscale" class="form-label">Codice Fiscale</label>
+                            <input type="text" class="form-control" id="codiceFiscale" name="codiceFiscale">
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+                        <div class="col-12 col-md-4 mb-3 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-primary w-100" id="generaCF">Genera</button>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-outline-primary">Registrati</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="image__element">
+    <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="Images/Anime.png" class="d-block w-100" alt="An image of anime">
+                <div class="hero-text">
+                    Benvenuti su World Anime, il punto di riferimento per gli appassionati di anime!
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="Images/Demonslayer.jpeg" class="d-block w-100" alt="demon slayer anime">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/Yourname.png" class="d-block w-100" alt="your name anime">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#carouselExampleFade"
+                data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#carouselExampleFade"
+                data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="anime__wrapper">
+        <div class="anime__wrapper-description">
+            <p>Scopri recensioni, news, e approfondimenti sui tuoi titoli preferiti, esplora gallerie di immagini e
+                resta aggiornato sulle ultime novità del mondo anime. Un sito pensato per vivere e condividere la
+                passione per gli anime in modo semplice e intuitivo.</p>
+        </div>
+        <div class="anime__wrapper-search">
+            <div class="h5">
+                Ricerca Anime
+            </div>
+            <div class="anime__input">
+                <input type="radio" id="shonen" name="tipo" value="shonen">
+                <label for="shonen">Shonen</label>
+
+                <input type="radio" id="shojo" name="tipo" value="shojo">
+                <label for="shojo">Shojo</label>
+            </div>
+            <div class="button__input">
+                <input type="text" placeholder="Nome anime">
+                <div><a class="button btn btn-outline-primary" href="#">Cerca</a></div>
+            </div>
+
+        </div>
+        <div class="anime__list-title">
+            <h4>Lista Anime</h4>
+        </div>
+        <div class="anime__wrapper-list container" id="Shonen-group">
+            <h4 class="mb-4 text-center">Shonen</h4>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg" alt="Naruto">
+                        <h5 class="mt-2">Naruto</h5>
+                        <p>Naruto Uzumaki, giovane ninja di Konoha, sogna di diventare Hokage e guadagnarsi il rispetto
+                            dei suoi compagni, affrontando sfide e nemici potenti.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/2/2227_600.webp" alt="One Piece">
+                        <h5 class="mt-2">One Piece</h5>
+                        <p>Monkey D. Luffy, con il suo cappello di paglia, naviga verso la Grand Line per diventare il
+                            Re dei Pirati e trovare il tesoro leggendario One Piece.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://static.posters.cz/image/1300/poster/dragon-ball-super-goku-i85466.jpg"
+                             alt="Dragon Ball">
+                        <h5 class="mt-2">Dragon Ball</h5>
+                        <p>Goku, ragazzo dotato di forza sovrumana, esplora il mondo alla ricerca delle Sfere del Drago,
+                            affrontando sfide e diventando il più grande guerriero dell'universo.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/3/3585_600.webp" alt="Gintama">
+                        <h5 class="mt-2">Gintama</h5>
+                        <p>Nel Giappone della tarda era Edo, gli alieni Amanto hanno disarmato i Samurai. Gintoki, un
+                            ex-samurai, sopravvive con lavori occasionali, incontrando vari personaggi.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/10/10978_600.webp"
+                             alt="Boku No Hero Academia">
+                        <h5 class="mt-2">Boku No Hero Academia</h5>
+                        <p>Anime shonen esplosivo su giovani eroi, superpoteri travolgenti, emozioni forti,
+                            sogni ardenti, sacrifici dolorosi e battaglie epiche,
+                            seguendo Izuku Midoriya verso il leggendario simbolo di pace.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/manga/cover/46/46969_600.webp"
+                             alt="Solo Leveling">
+                        <h5 class="mt-2">Solo Leveling</h5>
+                        <p>
+                            Manhwa e anime dark fantasy carico di adrenalina:
+                            Sung Jin-Woo, cacciatore debole, risorge diventando potentissimo,
+                            affrontando dungeon mortali, crescita vertiginosa, solitudine,
+                            destino e battaglie spettacolari.
+                        </p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="anime__wrapper-list container" id="Shojo-group">
+            <h4 class="mb-4 text-center">Shojo</h4>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/0/855_600.webp" alt="Sailor Moon">
+                        <h5 class="mt-2">Sailor Moon</h5>
+                        <p>Usagi Tsukino, ragazza normale, scopre di essere Sailor Moon, guerriera del cuore e della
+                            luna, e combatte il male con le sue compagne Sailor Senshi.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/13/13991_600.webp" alt="Fruits Basket">
+                        <h5 class="mt-2">Fruits Basket</h5>
+                        <p>Tohru Honda, ragazza gentile, vive con la famiglia Sohma e scopre la maledizione che
+                            trasforma alcuni membri in animali dello zodiaco cinese, vivendo emozioni e amore.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/15/15543_600.webp" alt="Horimiya">
+                        <h5 class="mt-2">Horimiya</h5>
+                        <p>Kyouko Hori e Izumi Miyamura, compagni di scuola, scoprono lati nascosti l'uno dell'altra,
+                            intrecciando amicizia e amore tra eventi scolastici e momenti quotidiani.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/18/18232_600.webp"
+                             alt="The Apothecary Diaries">
+                        <h5 class="mt-2">The Apothecary Diaries</h5>
+                        <p>Una giovane ragazza, Maomao, lavora come apotecaria nel palazzo imperiale. Tra intrighi e
+                            misteri, usa la sua astuzia e conoscenze medicinali per risolvere complotti e svelare
+                            segreti.</p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/17/17282_600.webp"
+                             alt="My Happy Marriage">
+                        <h5 class="mt-2">My Happy Marriage</h5>
+                        <p> Anime romantico intenso che racconta amore, trauma e guarigione:
+                            Miyo, ragazza emarginata, scopre il proprio valore e
+                            la felicità attraverso un matrimonio inaspettato, dolce e
+                            profondamente emozionante.
+                        </p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="anime__card h-100 d-flex flex-column">
+                        <img src="https://cdn.anisearch.it/images/anime/cover/11/11005_600.webp"
+                             alt="Your Name">
+                        <h5 class="mt-2">Your Name</h5>
+                        <p>
+                            Film anime romantico e straordinariamente emozionante sul destino e sui legami invisibili:
+                            due ragazzi, separati da tempo e spazio, intrecciano
+                            le loro vite tra sogni, memoria, perdita e un amore potente, struggente, indimenticabile.
+                        </p>
+                        <div class="anime__icons mt-auto">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <section class="container mt-5">
+            <h4 class="mb-4 text-center">Dove vederli</h4>
+
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="anime__card text-center platform-card">
+                        <img src="Images/crunchyroll.png" alt="Crunchyroll">
+                        <h5 class="mt-2">Crunchyroll</h5>
+                        <p>Streaming dedicato agli anime.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="anime__card text-center platform-card">
+                        <img src="Images/netflix.png" alt="Netflix">
+                        <h5 class="mt-2">Netflix</h5>
+                        <p>Streaming anime e produzioni originali.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="anime__card text-center platform-card">
+                        <img src="Images/primevideo.png" alt="Prime Video">
+                        <h5 class="mt-2">Prime Video</h5>
+                        <p>Selezione di anime e film animati.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="anime__card text-center platform-card">
+                        <img src="https://ai-i2.infcdn.net/icons_siandroid/png/200/6011/6011209.png" alt="VVVVID">
+                        <h5 class="mt-2">VVVVID</h5>
+                        <p>Streaming gratuito con pubblicità.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="container mt-5 cosplay-section">
+            <h4 class="mb-4 text-center">Cosplay</h4>
+
+            <div class="row g-4">
+                <!-- SEMPRE VISIBILI -->
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR6z1ooFKuAnQLWoOkWpqzrRI1dVhqcKO_ZgdgrHRXEiLJIpD4o-1hFhB5kJN39Icrv2jO3VK-MIFVsqLX0NKZU7AJijxEvEDXUBxwMWKBm3oHoHG-fGl6J"
+                             alt="Cosplay Naruto">
+                        <h5>Naruto</h5>
+                        <p>Costume completo ispirato a Naruto.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://cdn.costumewall.com/wp-content/plugins/image-hot-spotter/images/LuffyCosplayCostume.jpg.webp"
+                             alt="Cosplay Luffy">
+                        <h5>Luffy</h5>
+                        <p>Luffy Perfetto per fiere e convention.</p>
+                    </div>
+                </div>
+
+                <!-- EXTRA (solo SM) -->
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card cosplay-extra">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://cdn.costumewall.com/wp-content/plugins/image-hot-spotter/images/SailorMoonCostumeCosplay.jpg"
+                             alt="Cosplay Sailor Moon">
+                        <h5>Sailor Moon</h5>
+                        <p>Abito iconico della guerriera lunare.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card cosplay-extra">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://m.media-amazon.com/images/I/61bP0dAiHhL._AC_SX522_.jpg" alt="Cosplay Maomao">
+                        <h5>Maomao</h5>
+                        <p>Costume ispirato a Maomao di The Apothecary Diaries.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card cosplay-extra">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://i.ebayimg.com/images/g/JJAAAOSw-aFc7OXa/s-l1600.webp"
+                             alt="Fruits Basket cosplay Tohru">
+                        <h5>Honda Tohru</h5>
+                        <p>Costume ispirato a Thoru Honda di Fruits Basket.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 cosplay-card cosplay-extra">
+                    <div class="anime__card platform-cosplay">
+                        <img src="https://i.ebayimg.com/images/g/6jEAAOSwj3NkSiCC/s-l960.webp"
+                             alt="Goku Cosplay Dragon Ball GT">
+                        <h5>Goku</h5>
+                        <p>Costume ispirato a Goku di Dragon Ball GT.</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- BOTTONE SOLO SM -->
+            <div class="text-center mt-3 d-none d-sm-block d-md-none">
+                <button id="showMoreCosplay" class="btn btn-outline-primary">
+                    Mostra di più
+                </button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer id="mainFooter" class="bg-light py-4">
+    <div class="container">
+        <div class="row text-center text-md-start align-items-center">
+
+            <!-- Logo -->
+            <div class="col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start">
+                <img src="Images/MyLogo.png" alt="Logo sito" class="img-fluid rounded" style="max-height: 100px;">
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-md-4 mb-3 mb-md-0 text-center text-md-start">
+                <p class="mb-2">Iscriviti alla nostra newsletter</p>
+                <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-md-start gap-2">
+                    <input type="email" class="form-control" placeholder="Inserisci la tua email" id="newsletterEmail"
+                           style="max-width: 200px;">
+                    <button class="btn btn-outline-primary" id="newsletterButton">Iscriviti</button>
+                    <div class="invalid-feedback" id="newsletterFeedback"></div>
+                </div>
+            </div>
+
+            <!-- Crediti e Social -->
+            <div class="col-md-4 text-center text-md-start">
+                <p class="mb-2">Prodotto da Cristina Cappitta</p>
+                <div class="d-flex justify-content-center justify-content-md-start gap-3">
+                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

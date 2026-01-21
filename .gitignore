@@ -1,0 +1,17 @@
+# Node modules
+node_modules/
+
+# Logs
+*.log
+
+# Build output
+dist/
+build/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Ambiente IDE
+.vscode/
+.idea/
